@@ -1,5 +1,5 @@
 import { ClipboardList, Home, LifeBuoy, Map as MapIcon, Menu, Wallet, X } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import type { ChatMessage, Order } from '../types';
 import { DashboardHome } from './courier/DashboardHome';
 import { DashboardIncome } from './courier/DashboardIncome';
@@ -24,7 +24,8 @@ import { canPayOut, deliveryFee, dispatchQueue } from './courier/dispatch';
 export function CourierDashboard({
   courierName = 'Азамат',
   courierCity = 'Бишкек',
-  initialVehicle,
+  vehicle,
+  setVehicle,
   customerOrders = [],
   customerChatMessages = [],
   onSendCustomerChat,
@@ -34,7 +35,8 @@ export function CourierDashboard({
 }: {
   courierName?: string;
   courierCity?: string;
-  initialVehicle?: 'foot' | 'bike' | 'car';
+  vehicle: 'foot' | 'bike' | 'car';
+  setVehicle: React.Dispatch<React.SetStateAction<'foot' | 'bike' | 'car'>>;
   customerOrders?: Order[];
   customerChatMessages?: ChatMessage[];
   onSendCustomerChat?: (text: string) => void;
@@ -46,10 +48,6 @@ export function CourierDashboard({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [isOnline, setIsOnline] = useCourierState<boolean>('fetchy_courier_online', false);
-  const [vehicle, setVehicle] = useCourierState<'foot' | 'bike' | 'car'>(
-    'fetchy_courier_vehicle',
-    initialVehicle || 'bike',
-  );
   const [dispatchStage, setDispatchStage] = useCourierState<0 | 1 | 2 | 3>('fetchy_courier_stage', 0);
   const [selectedQueueId, setSelectedQueueId] = useState<string | null>(null);
   const [showClientChat, setShowClientChat] = useState(false);
@@ -90,12 +88,6 @@ export function CourierDashboard({
       time: '14:20',
     },
   ]);
-
-  useEffect(() => {
-    if (initialVehicle) {
-      setVehicle(initialVehicle);
-    }
-  }, [initialVehicle, setVehicle]);
 
   const { activeCustomerQueue, current: liveCustomerOrder } = dispatchQueue(customerOrders, selectedQueueId);
   const activeDispatchFee = deliveryFee(liveCustomerOrder?.total, vehicle);

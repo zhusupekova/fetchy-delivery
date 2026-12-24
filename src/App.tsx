@@ -34,8 +34,8 @@ import {
   SplashScreen,
   WelcomeAuthScreen,
 } from './components/AuthScreens';
-import {CourierDashboard} from './components/CourierDashboard';
-import {CourierMobTab, CourierMobileApp} from './components/CourierMobileApp';
+
+import type {CourierMobTab} from './components/CourierMobileApp';
 import {CourierWebsite} from './components/CourierWebsite';
 import {
   CategoryProductsScreen,
@@ -73,6 +73,13 @@ import {
   UserProfile,
   UserReviewSubmission,
 } from './types';
+
+const CourierDashboard = React.lazy(async () => ({
+  default: (await import('./components/CourierDashboard')).CourierDashboard,
+}));
+const CourierMobileApp = React.lazy(async () => ({
+  default: (await import('./components/CourierMobileApp')).CourierMobileApp,
+}));
 
 function usePersistentState<T>(key: string, fallback: T): [T, React.Dispatch<React.SetStateAction<T>>] {
   const [state, setState] = useState<T>(() => {
@@ -802,48 +809,51 @@ export default function App() {
         </div>
       ) : workspaceMode === 'dashboard' ? (
         <div className="h-dvh w-full overflow-hidden">
-          <CourierDashboard
-            courierName={courierName}
-            courierCity={courierCity}
-            initialVehicle={courierVehicle}
-            customerOrders={orders}
-            customerChatMessages={chatMessages}
-            onSendCustomerChat={(text) => {
-              const now = new Date();
-              const time = `${String(now.getHours()).padStart(2, '0')}.${String(
-                now.getMinutes()
-              ).padStart(2, '0')}`;
-              setChatMessages((prev) => [
-                ...prev,
-                {
-                  id: `m-${Date.now()}`,
-                  sender: 'courier',
-                  text,
-                  time,
-                },
-              ]);
-            }}
-            onAdvanceCustomerOrder={(orderId, stepIndex) => {
-              setOrders((prev) =>
-                prev.map((o) =>
-                  o.id === orderId
-                    ? {
-                        ...o,
-                        stepIndex,
-                        status:
-                          stepIndex >= 4
-                            ? 'Delivered'
-                            : stepIndex >= 3
-                              ? 'Shipped'
-                              : 'Confirmed',
-                      }
-                    : o
-                )
-              );
-            }}
-            onOpenWebsite={() => setWorkspaceMode('website')}
-            forceMobilePreview={previewDevice === 'mobile'}
-          />
+          <React.Suspense fallback={<p role="status">Загрузка кабинета…</p>}>
+            <CourierDashboard
+              courierName={courierName}
+              courierCity={courierCity}
+              vehicle={courierVehicle}
+              setVehicle={setCourierVehicle}
+              customerOrders={orders}
+              customerChatMessages={chatMessages}
+              onSendCustomerChat={(text) => {
+                const now = new Date();
+                const time = `${String(now.getHours()).padStart(2, '0')}.${String(
+                  now.getMinutes()
+                ).padStart(2, '0')}`;
+                setChatMessages((prev) => [
+                  ...prev,
+                  {
+                    id: `m-${Date.now()}`,
+                    sender: 'courier',
+                    text,
+                    time,
+                  },
+                ]);
+              }}
+              onAdvanceCustomerOrder={(orderId, stepIndex) => {
+                setOrders((prev) =>
+                  prev.map((o) =>
+                    o.id === orderId
+                      ? {
+                          ...o,
+                          stepIndex,
+                          status:
+                            stepIndex >= 4
+                              ? 'Delivered'
+                              : stepIndex >= 3
+                                ? 'Shipped'
+                                : 'Confirmed',
+                        }
+                      : o
+                  )
+                );
+              }}
+              onOpenWebsite={() => setWorkspaceMode('website')}
+              forceMobilePreview={previewDevice === 'mobile'}
+            />
+          </React.Suspense>
         </div>
       ) : workspaceMode === 'courier_app' ? (
         <div className="flex-1 w-full flex flex-col lg:flex-row items-center justify-center lg:gap-10 lg:p-6">
@@ -857,51 +867,53 @@ export default function App() {
             </div>
 
             <main className="flex-1 relative overflow-hidden">
-              <CourierMobileApp
-                courierName={courierName}
-                courierCity={courierCity}
-                vehicle={courierVehicle}
-                onChangeVehicle={setCourierVehicle}
-                customerOrders={orders}
-                customerChatMessages={chatMessages}
-                activeTab={courierMobTab}
-                onTabChange={setCourierMobTab}
-                onSendCustomerChat={(text) => {
-                  const now = new Date();
-                  const time = `${String(now.getHours()).padStart(2, '0')}.${String(
-                    now.getMinutes()
-                  ).padStart(2, '0')}`;
-                  setChatMessages((prev) => [
-                    ...prev,
-                    {
-                      id: `m-${Date.now()}`,
-                      sender: 'courier',
-                      text,
-                      time,
-                    },
-                  ]);
-                }}
-                onAdvanceCustomerOrder={(orderId, stepIndex) => {
-                  setOrders((prev) =>
-                    prev.map((o) =>
-                      o.id === orderId
-                        ? {
-                            ...o,
-                            stepIndex,
-                            status:
-                              stepIndex >= 4
-                                ? 'Delivered'
-                                : stepIndex >= 3
-                                  ? 'Shipped'
-                                  : 'Confirmed',
-                          }
-                        : o
-                    )
-                  );
-                }}
-                onOpenDashboard={() => setWorkspaceMode('dashboard')}
-                onOpenCustomerApp={() => setWorkspaceMode('mobile_app')}
-              />
+              <React.Suspense fallback={<p role="status">Загрузка кабинета…</p>}>
+            <CourierMobileApp
+                  courierName={courierName}
+                  courierCity={courierCity}
+                  vehicle={courierVehicle}
+                  onChangeVehicle={setCourierVehicle}
+                  customerOrders={orders}
+                  customerChatMessages={chatMessages}
+                  activeTab={courierMobTab}
+                  onTabChange={setCourierMobTab}
+                  onSendCustomerChat={(text) => {
+                    const now = new Date();
+                    const time = `${String(now.getHours()).padStart(2, '0')}.${String(
+                      now.getMinutes()
+                    ).padStart(2, '0')}`;
+                    setChatMessages((prev) => [
+                      ...prev,
+                      {
+                        id: `m-${Date.now()}`,
+                        sender: 'courier',
+                        text,
+                        time,
+                      },
+                    ]);
+                  }}
+                  onAdvanceCustomerOrder={(orderId, stepIndex) => {
+                    setOrders((prev) =>
+                      prev.map((o) =>
+                        o.id === orderId
+                          ? {
+                              ...o,
+                              stepIndex,
+                              status:
+                                stepIndex >= 4
+                                  ? 'Delivered'
+                                  : stepIndex >= 3
+                                    ? 'Shipped'
+                                    : 'Confirmed',
+                            }
+                          : o
+                      )
+                    );
+                  }}
+                  onOpenDashboard={() => setWorkspaceMode('dashboard')}
+                  onOpenCustomerApp={() => setWorkspaceMode('mobile_app')}
+                />
+          </React.Suspense>
             </main>
           </div>
 
