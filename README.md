@@ -1,5 +1,9 @@
 # Fetchy
 
+[![Verify](https://github.com/zhusupekova/fetchy-delivery/actions/workflows/verify.yml/badge.svg)](https://github.com/zhusupekova/fetchy-delivery/actions/workflows/verify.yml)
+
+[Engineering notes · Courier fees and bundle size](docs/engineering.md) · [Tests](tests/dispatch.test.mjs)
+
 Delivery prototype with a customer checkout, courier dashboard and order tracking.
 
 [Live demo](https://zhusupekova.github.io/Fetchy/) · [Portfolio](https://zhusupekova.github.io/) · [Browser test](tests/preview.test.mjs)
