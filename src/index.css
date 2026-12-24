@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --fetchy-purple: #8B27C9;
+    --fetchy-purple-dark: #741DAD;
+    --fetchy-lavender: #EAD8F6;
+    --fetchy-lavender-deep: #DFC5F0;
+    --fetchy-surface: #FFFFFF;
+    --fetchy-muted: #F6F4F9;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
