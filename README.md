@@ -21,9 +21,25 @@ Switch between the customer storefront and courier views to see the same deliver
 - [Desktop courier queue and status controls](src/components/CourierDashboard.tsx)
 - [Mobile courier workflow](src/components/CourierMobileApp.tsx)
 
+## Run the full demo
+
+```sh
+docker compose up --build
+```
+
+Open [localhost on port 4313](http://127.0.0.1:4313/). Use sample data only. Stop with `docker compose down`.
+
+Open two tabs in the same browser profile. Complete a delivery in the courier dashboard and watch the pending count change in the other tab. This uses browser storage events. It does not sync different devices or resolve simultaneous writes.
+
+![Workflow](docs/diagrams/workflow.png)
+
+[Editable diagram](docs/diagrams/workflow.drawio) · [Build and coverage reports](https://github.com/zhusupekova/fetchy-delivery/actions/workflows/verify.yml)
+
+CI checks the production build, runs tests and starts the Docker stack. The Node coverage report covers modules loaded by Node tests. Chrome behavior is checked separately. A successful main build produces a Pages release artifact.
+
 ## Run locally
 
-Use Node.js 22.13 or newer and npm.
+Use Node.js 24.12 or newer and npm.
 
 ```sh
 npm ci

@@ -29,4 +29,4 @@ npm test
 
 [Rule tests](../tests/dispatch.test.mjs) check fees, queue selection and payout eligibility. [The Chrome test](../tests/preview.test.mjs) completes the seeded delivery, accepts and completes a second offer, reloads and checks both layouts for the same 1,992 som total.
 
-This is a browser prototype. Local state demonstrates continuity on one device. It cannot settle real payouts or synchronize couriers across devices.
+This is a browser prototype. Local state demonstrates continuity on one device. A second tab receives order updates via storage events. It cannot settle real payouts or synchronize across devices.

@@ -1,3 +1,4 @@
+import {useOrders} from './useOrders';
 import React, {useEffect, useState} from 'react';
 import {
   Bike,
@@ -133,7 +134,7 @@ export default function App() {
     'pepperoni-pizza',
     'breakfast-box',
   ]);
-  const [orders, setOrders] = usePersistentState<Order[]>('fetchy_orders', INITIAL_ORDERS);
+  const [orders, setOrders] = useOrders(INITIAL_ORDERS);
   const [addresses, setAddresses] = usePersistentState<SavedAddress[]>('fetchy_addresses', []);
   const [cards, setCards] = usePersistentState<PaymentCard[]>('fetchy_cards', INITIAL_CARDS);
   const [reviews, setReviews] = usePersistentState<UserReviewSubmission[]>('fetchy_reviews', []);
